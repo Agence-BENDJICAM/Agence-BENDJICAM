@@ -63,12 +63,13 @@ h1 em, h2 em { color: var(--sun); font-family: var(--serif); font-weight: 500; l
 .hero-scroll span { width: 28px; height: 1px; background: var(--sun); }
 
 .search-panel { position: relative; z-index: 2; width: min(1120px,calc(100% - 64px)); margin: -34px auto 0; padding: 17px; background: var(--white); box-shadow: 0 15px 48px rgba(32,54,44,.12); }
-.search-form { display: grid; grid-template-columns: 1.3fr 1fr .8fr auto; align-items: center; }
-.search-field { display: grid; gap: 2px; padding: 7px 21px; border-right: 1px solid var(--line); }
+.search-form { display: grid; grid-template-columns: 1.05fr 1.15fr .9fr .8fr auto; align-items: center; }
+.search-field { display: grid; min-width: 0; gap: 2px; padding: 7px 16px; border-right: 1px solid var(--line); }
 .search-field > span { color: var(--muted); font-size: .68rem; font-weight: 600; }
 .search-field select, .search-field input { width: 100%; padding: 3px 20px 3px 0; border: 0; outline-color: var(--forest-soft); background: transparent; color: var(--ink); font-size: .86rem; }
 .search-submit { min-height: 48px; margin-left: 16px; white-space: nowrap; }
 .search-submit span { font-size: 1.25rem; }
+.search-disclaimer { margin: 9px 5px 0; color: var(--muted); font-size: .68rem; }
 .section { width: min(1120px,calc(100% - 64px)); margin: auto; padding: 104px 0; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 38px; }
 .section-heading h2, .story-copy h2, .faq-intro h2, .contact-copy h2, .legal-inner h2 { margin: 0; color: var(--forest); font-size: clamp(2.1rem,4vw,3.45rem); font-weight: 500; letter-spacing: -.055em; line-height: 1.13; }
@@ -130,6 +131,21 @@ h1 em, h2 em { color: var(--sun); font-family: var(--serif); font-weight: 500; l
 .catalog-section { padding-top: 86px; }
 .search-result { min-height: 0; color: var(--forest-soft); font-size: .88rem; font-weight: 600; }
 .search-result:empty { display: none; }
+.flight-results { margin: 20px 0 34px; padding: clamp(20px,3vw,32px); border: 1px solid var(--line); background: #f0eee5; }
+.flight-results[hidden] { display: none; }
+.flight-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+.flight-results-heading .eyebrow { margin-bottom: 6px; }
+.flight-results-heading h3 { margin: 0; color: var(--forest); font-family: var(--serif); font-size: 1.65rem; font-weight: 500; }
+.simulation-badge { padding: 6px 9px; border: 1px solid #d5a646; color: #745214; font-size: .62rem; font-weight: 800; letter-spacing: .1em; }
+.flight-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
+.flight-option { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; padding: 20px; background: var(--white); }
+.flight-option h4 { margin: 0 0 10px; color: var(--forest); font-size: .92rem; }
+.flight-route { margin: 0; color: var(--forest-soft); font-size: .86rem; font-weight: 700; }
+.flight-date, .flight-travelers { margin: 7px 0 0; color: var(--muted); font-size: .76rem; }
+.flight-prices { display: grid; gap: 4px; width: 100%; margin: 17px 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+.flight-prices strong { color: var(--forest); font-size: .92rem; }
+.flight-option .text-link { margin-top: auto; font-size: .76rem; }
+.flight-disclaimer { margin: 18px 0 0; color: #686f68; font-size: .73rem; line-height: 1.55; }
 .trip-card { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 465px; margin-top: 26px; background: var(--white); box-shadow: 0 9px 35px rgba(24,49,38,.06); }
 .trip-card[hidden] { display: none; }
 .trip-card-reverse .trip-visual { order: 2; }
@@ -254,9 +270,7 @@ h1 em, h2 em { color: var(--sun); font-family: var(--serif); font-weight: 500; l
   .search-panel { width: calc(100% - 36px); margin-top: -18px; padding: 17px; }
   .search-form { grid-template-columns: 1fr 1fr; gap: 10px 0; }
   .search-field { padding: 7px 10px; }
-  .search-field:first-child { grid-column: 1 / -1; }
-  .search-field:nth-child(2) { border-right: 1px solid var(--line); }
-  .search-field:nth-child(3) { border-right: 0; }
+  .search-field:nth-child(even) { border-right: 0; }
   .search-submit { grid-column: 1 / -1; margin: 8px 0 0; }
   .section { padding: 72px 0; }
   .section-heading { align-items: start; flex-direction: column; gap: 17px; margin-bottom: 27px; }
@@ -280,6 +294,8 @@ h1 em, h2 em { color: var(--sun); font-family: var(--serif); font-weight: 500; l
   .page-hero-inner { padding-top: 56px; padding-bottom: 56px; }
   .page-hero h1 { font-size: clamp(2.8rem,12vw,4rem); }
   .catalog-section { padding-top: 60px; }
+  .flight-results-heading { align-items: flex-start; flex-direction: column; }
+  .flight-options { grid-template-columns: 1fr; }
   .trip-card { grid-template-columns: 1fr; }
   .trip-visual { min-height: 255px; }
   .trip-card-reverse .trip-visual { order: 0; }
