@@ -3,6 +3,12 @@ const requestedDestination = searchParams.get("destination");
 const requestedDate = searchParams.get("date");
 const requestedTravelers = searchParams.get("voyageurs");
 const requestedDeparture = searchParams.get("depart");
+const requestedBudget = searchParams.get("budget");
+const flightVariants = [
+  {label: "Variante A", surcharge: 0},
+  {label: "Variante B", surcharge: 120},
+  {label: "Variante C", surcharge: 240},
+];
 
 const destinations = {
   benin: {
@@ -57,15 +63,22 @@ function getTravelerCount(value) {
   return Number.isInteger(count) && count >= 1 && count <= 4 ? count : 2;
 }
 
-function createFlightOption(destinationKey, departureKey, travelerCount, monthLabel) {
+function createFlightOption(
+  destinationKey,
+  departureKey,
+  variant,
+  travelerCount,
+  monthLabel,
+) {
   const destination = destinations[destinationKey];
   const departure = departureCities[departureKey];
-  const pricePerTraveler = destination.samplePrices[departureKey];
+  const pricePerTraveler =
+    destination.samplePrices[departureKey] + variant.surcharge;
   const option = document.createElement("article");
   option.className = "flight-option";
 
   const title = document.createElement("h4");
-  title.textContent = `Vol A/R simulé vers ${destination.label}`;
+  title.textContent = `${variant.label} — vol A/R simulé vers ${destination.label}`;
 
   const route = document.createElement("p");
   route.className = "flight-route";
@@ -100,6 +113,7 @@ function createFlightOption(destinationKey, departureKey, travelerCount, monthLa
     destination: destinationKey,
     depart: departureKey,
     voyageurs: requestedTravelers || String(travelerCount),
+    budget: `Simulation fictive ${variant.label} : ${formatPrice(pricePerTraveler)} / personne`,
   });
   if (requestedDate) {
     contactParams.set("date", requestedDate);
@@ -115,7 +129,8 @@ const flightResults = document.querySelector("#flight-results");
 const flightOptions = document.querySelector("#flight-options");
 
 if (resultMessage) {
-  const cards = document.querySelectorAll("[data-destination]");
+  const cards = document.querySelectorAll(".trip-card[data-destination]");
+  const sampleRoutes = document.querySelectorAll(".sample-route[data-destination]");
   const monthLabel = formatMonth(requestedDate);
   const departure = departureCities[requestedDeparture]
     ? requestedDeparture
@@ -137,6 +152,9 @@ if (resultMessage) {
     if (matchingCard) {
       cards.forEach((card) => {
         card.hidden = card !== matchingCard;
+      });
+      sampleRoutes.forEach((route) => {
+        route.hidden = route.dataset.destination !== requestedDestination;
       });
     } else {
       resultMessage.textContent =
@@ -161,8 +179,16 @@ if (resultMessage) {
 
     resultMessage.textContent = `Simulation fictive : ${searchSummary}.`;
     flightOptions.replaceChildren(
-      ...selectedDestinations.map((destinationKey) =>
-        createFlightOption(destinationKey, departure, travelerCount, monthLabel),
+      ...selectedDestinations.flatMap((destinationKey) =>
+        flightVariants.map((variant) =>
+          createFlightOption(
+            destinationKey,
+            departure,
+            variant,
+            travelerCount,
+            monthLabel,
+          ),
+        ),
       ),
     );
     flightResults.hidden = false;
@@ -197,4 +223,13 @@ if (
   )
 ) {
   travelerSelect.value = requestedTravelers;
+}
+
+const budgetInput = document.querySelector("#budget");
+if (
+  budgetInput &&
+  requestedBudget &&
+  requestedBudget.startsWith("Simulation fictive ")
+) {
+  budgetInput.value = requestedBudget;
 }
