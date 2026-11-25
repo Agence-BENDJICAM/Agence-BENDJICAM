@@ -129,7 +129,8 @@ const flightResults = document.querySelector("#flight-results");
 const flightOptions = document.querySelector("#flight-options");
 
 if (resultMessage) {
-  const cards = document.querySelectorAll("[data-destination]");
+  const cards = document.querySelectorAll(".trip-card[data-destination]");
+  const sampleRoutes = document.querySelectorAll(".sample-route[data-destination]");
   const monthLabel = formatMonth(requestedDate);
   const departure = departureCities[requestedDeparture]
     ? requestedDeparture
@@ -151,6 +152,9 @@ if (resultMessage) {
     if (matchingCard) {
       cards.forEach((card) => {
         card.hidden = card !== matchingCard;
+      });
+      sampleRoutes.forEach((route) => {
+        route.hidden = route.dataset.destination !== requestedDestination;
       });
     } else {
       resultMessage.textContent =
