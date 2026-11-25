@@ -34,7 +34,9 @@ try {
 
       $requestPath = [System.Uri]::UnescapeDataString($context.Request.Url.AbsolutePath)
       if ($requestPath -eq "/") {
-        $requestPath = "/html/index.html"
+        $response.StatusCode = 302
+        $response.RedirectLocation = "/html/index.html"
+        continue
       }
 
       $relativePath = $requestPath.TrimStart("/") -replace "/", [System.IO.Path]::DirectorySeparatorChar
