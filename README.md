@@ -14,6 +14,12 @@ Ouvrez ensuite [http://127.0.0.1:8080/](http://127.0.0.1:8080/) dans votre navig
 
 N’ouvrez pas directement les pages HTML depuis l’explorateur Windows (`file://`) : le formulaire FormSubmit ne fonctionne pas de cette façon.
 
+## Recherche et simulation de vols
+
+La recherche de [`html/index.html`](html/index.html) permet de choisir une ville de départ, une destination, un mois et le nombre de voyageurs. La page Destinations affiche alors des scénarios de vol aller-retour et un total calculé pour le groupe.
+
+**Ces tarifs sont entièrement fictifs et servent uniquement à la démonstration.** Ils ne proviennent d’aucune compagnie aérienne et ne représentent ni vols disponibles ni prix réels. Aucun billet ne peut être réservé depuis le simulateur.
+
 ## Formulaire de contact
 
 Le formulaire de [`html/Utility.html`](html/Utility.html) transmet ses champs à **sainliou4@gmail.com** avec [FormSubmit](https://formsubmit.co/). Lors du premier envoi, FormSubmit demande la confirmation de l’adresse de réception. Les demandes ne seront reçues qu’après cette confirmation.
@@ -29,8 +35,8 @@ Les coordonnées publiques sont indiquées sur la page Contact. Le formulaire co
 - `html/Blog.html` — guides et inspirations
 - `html/Utility.html` — contact, formulaire et informations légales
 - `style/style.css` — styles et mise en page responsive
-- `script/site.js` — filtrage des inspirations selon la recherche
+- `script/site.js` — filtrage des inspirations et simulation fictive de vols
 - `img/` — logo et photos des destinations
 - `run-site.ps1` — serveur HTTP local de prévisualisation
 
-Les itinéraires et tarifs sont à confirmer auprès de l’agence. Complétez les mentions légales et les conditions de vente avant la mise en ligne.
+Les itinéraires, tarifs et disponibilités réels sont à confirmer auprès de l’agence et des transporteurs. Complétez les mentions légales et les conditions de vente avant la mise en ligne.
