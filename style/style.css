@@ -136,6 +136,7 @@ h1 em, h2 em { color: var(--sun); font-family: var(--serif); font-weight: 500; l
 .flight-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
 .flight-results-heading .eyebrow { margin-bottom: 6px; }
 .flight-results-heading h3 { margin: 0; color: var(--forest); font-family: var(--serif); font-size: 1.65rem; font-weight: 500; }
+.flight-variants-note { margin: 6px 0 0; color: var(--muted); font-size: .76rem; }
 .simulation-badge { padding: 6px 9px; border: 1px solid #d5a646; color: #745214; font-size: .62rem; font-weight: 800; letter-spacing: .1em; }
 .flight-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; }
 .flight-option { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; padding: 20px; background: var(--white); }

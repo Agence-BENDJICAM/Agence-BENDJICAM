@@ -16,7 +16,7 @@ N’ouvrez pas directement les pages HTML depuis l’explorateur Windows (`file:
 
 ## Recherche et simulation de vols
 
-La recherche de [`html/index.html`](html/index.html) permet de choisir une ville de départ, une destination, un mois et le nombre de voyageurs. La page Destinations affiche alors des scénarios de vol aller-retour et un total calculé pour le groupe.
+La recherche de [`html/index.html`](html/index.html) permet de choisir une ville de départ, une destination, un mois et le nombre de voyageurs. La page Destinations affiche trois variantes de prix fictives par pays (neuf scénarios si les trois destinations sont sélectionnées), avec un total calculé pour le groupe. Les variantes sont des exemples tarifaires, pas des horaires ou des vols identifiés.
 
 **Ces tarifs sont entièrement fictifs et servent uniquement à la démonstration.** Ils ne proviennent d’aucune compagnie aérienne et ne représentent ni vols disponibles ni prix réels. Aucun billet ne peut être réservé depuis le simulateur.
 
