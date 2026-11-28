@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 
-$root = [System.IO.Path]::GetFullPath($PSScriptRoot)
+$root = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "site"))
 $rootPrefix = $root.TrimEnd([System.IO.Path]::DirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://127.0.0.1:8080/")
@@ -35,7 +35,7 @@ try {
       $requestPath = [System.Uri]::UnescapeDataString($context.Request.Url.AbsolutePath)
       if ($requestPath -eq "/") {
         $response.StatusCode = 302
-        $response.RedirectLocation = "/html/index.html"
+        $response.RedirectLocation = "/index.html"
         continue
       }
 

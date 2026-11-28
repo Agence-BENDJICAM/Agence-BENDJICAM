@@ -1,8 +1,8 @@
-FROM nginx:alpine
+# Use the official PHP 8.4 image with Apache.
+FROM php:8.4-apache
 
-COPY html/ /usr/share/nginx/html/
-COPY style/ /usr/share/nginx/html/style/
-COPY img/ /usr/share/nginx/html/img/
-COPY script/ /usr/share/nginx/html/script/
+# Copy only the website files into Apache's public directory.
+COPY site/ /var/www/html/
 
+# Document Apache's HTTP port.
 EXPOSE 80
