@@ -16,13 +16,13 @@ N’ouvrez pas directement les pages HTML depuis l’explorateur Windows (`file:
 
 ## Recherche et simulation de vols
 
-La recherche de [`html/index.html`](html/index.html) permet de choisir une ville de départ, une destination, un mois et le nombre de voyageurs. La page Destinations affiche trois variantes de prix fictives par pays (neuf scénarios si les trois destinations sont sélectionnées), avec un total calculé pour le groupe. Les variantes sont des exemples tarifaires, pas des horaires ou des vols identifiés.
+La recherche de [`site/index.html`](site/index.html) permet de choisir une ville de départ, une destination, un mois et le nombre de voyageurs. La page Destinations affiche trois variantes de prix fictives par pays (neuf scénarios si les trois destinations sont sélectionnées), avec un total calculé pour le groupe. Les variantes sont des exemples tarifaires, pas des horaires ou des vols identifiés.
 
 **Ces tarifs sont entièrement fictifs et servent uniquement à la démonstration.** Ils ne proviennent d’aucune compagnie aérienne et ne représentent ni vols disponibles ni prix réels. Aucun billet ne peut être réservé depuis le simulateur.
 
 ## Formulaire de contact
 
-Le formulaire de [`html/Utility.html`](html/Utility.html) transmet ses champs à **sainliou4@gmail.com** avec [FormSubmit](https://formsubmit.co/). La confirmation de l’adresse de réception n’a pas encore été reçue ; le formulaire n’est donc pas confirmé comme opérationnel. Après activation par e-mail, effectuez un envoi d’essai et vérifiez sa réception avant de compter sur ce formulaire.
+Le formulaire de [`site/Utility.html`](site/Utility.html) transmet ses champs à **sainliou4@gmail.com** avec [FormSubmit](https://formsubmit.co/). La confirmation de l’adresse de réception n’a pas encore été reçue ; le formulaire n’est donc pas confirmé comme opérationnel. Après activation par e-mail, effectuez un envoi d’essai et vérifiez sa réception avant de compter sur ce formulaire.
 
 Les coordonnées publiques sont indiquées sur la page Contact. Le formulaire comprend une case de consentement et transmet les données à un prestataire externe ; consultez la politique de confidentialité de FormSubmit avant de l’utiliser. N’envoyez pas d’informations sensibles tant que la réception et les informations de confidentialité de l’agence ne sont pas confirmées.
 
@@ -34,15 +34,17 @@ La page de réassurance n’affiche pas de faux avis : les témoignages clients 
 
 ## Pages et fichiers
 
-- `html/index.html` — accueil et recherche de voyages
-- `html/Destination.html` — inspirations de destinations et exemples d’itinéraires non contractuels
-- `html/about.html` — présentation de l’esprit BENDJICAM
-- `html/Reassurance.html` — engagements et FAQ
-- `html/Blog.html` — guides et inspirations
-- `html/Utility.html` — contact, formulaire et informations légales
-- `style/style.css` — styles et mise en page responsive
-- `script/site.js` — filtrage des inspirations et simulation fictive de vols
-- `img/` — logo et photos des destinations
+- `Dockerfile` — image PHP avec Apache pour servir le site
+- `.dockerignore` — fichiers exclus du contexte de construction Docker
+- `site/index.html` — accueil et recherche de voyages
+- `site/Destination.html` — inspirations de destinations et exemples d’itinéraires non contractuels
+- `site/about.html` — présentation de l’esprit BENDJICAM
+- `site/Reassurance.html` — engagements et FAQ
+- `site/Blog.html` — guides et inspirations
+- `site/Utility.html` — contact, formulaire et informations légales
+- `site/style/style.css` — styles et mise en page responsive
+- `site/script/site.js` — filtrage des inspirations et simulation fictive de vols
+- `site/img/` — logo et photos des destinations
 - `run-site.ps1` — serveur HTTP local de prévisualisation
 
 Les itinéraires, tarifs et disponibilités réels sont à confirmer auprès de l’agence et des transporteurs. Complétez les mentions légales et les conditions de vente avant la mise en ligne.
