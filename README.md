@@ -2,17 +2,28 @@
 
 Site vitrine de l’agence BENDJICAM, consacré aux voyages au Bénin, à Djibouti et au Cameroun.
 
-## Prévisualisation locale
+## Prévisualisation locale avec Docker
 
-Depuis la racine du projet, ouvrez PowerShell et lancez :
+Depuis la racine du projet, construisez l’image puis démarrez le serveur Apache :
 
-```powershell
-.\run-site.ps1
+```sh
+docker build -t bendjicam .
+docker run --rm -p 8080:80 bendjicam
 ```
 
-Ouvrez ensuite [http://127.0.0.1:8080/](http://127.0.0.1:8080/) dans votre navigateur. Laissez PowerShell ouvert pendant la visite ; `Ctrl+C` arrête le serveur.
+Ouvrez [http://127.0.0.1:8080/](http://127.0.0.1:8080/) dans votre navigateur. Arrêtez le serveur avec `Ctrl+C`.
 
-N’ouvrez pas directement les pages HTML depuis l’explorateur Windows (`file://`) : le formulaire FormSubmit ne fonctionne pas de cette façon.
+Le site est également construit par GitHub Actions lors des pull requests.
+
+## Statistiques du site
+
+Le script `scripts/stats.sh` compte les fichiers du site et distingue les pages HTML, les feuilles CSS, les scripts JavaScript et les images. Il nécessite Bash, `find` et `awk`.
+
+```sh
+bash scripts/stats.sh
+```
+
+Sous Windows, exécutez cette commande depuis Git Bash si Bash n’est pas déjà disponible dans votre terminal.
 
 ## Recherche et simulation de vols
 
@@ -32,10 +43,11 @@ La page Contact contient une liste des mentions d’entreprise et de vente à re
 
 La page de réassurance n’affiche pas de faux avis : les témoignages clients ne pourront être ajoutés qu’après réception d’avis authentiques et de l’autorisation de leurs auteurs.
 
-## Pages et fichiers
+## Pages et fichiers principaux
 
 - `Dockerfile` — image PHP avec Apache pour servir le site
-- `.dockerignore` — fichiers exclus du contexte de construction Docker
+- `.github/workflows/docker.yml` — construction de l’image Docker lors des pull requests
+- `scripts/stats.sh` — statistiques des pages et ressources du site
 - `site/index.html` — accueil et recherche de voyages
 - `site/Destination.html` — inspirations de destinations et exemples d’itinéraires non contractuels
 - `site/about.html` — présentation de l’esprit BENDJICAM
@@ -45,6 +57,5 @@ La page de réassurance n’affiche pas de faux avis : les témoignages clients 
 - `site/style/style.css` — styles et mise en page responsive
 - `site/script/site.js` — filtrage des inspirations et simulation fictive de vols
 - `site/img/` — logo et photos des destinations
-- `run-site.ps1` — serveur HTTP local de prévisualisation
 
 Les itinéraires, tarifs et disponibilités réels sont à confirmer auprès de l’agence et des transporteurs. Complétez les mentions légales et les conditions de vente avant la mise en ligne.
