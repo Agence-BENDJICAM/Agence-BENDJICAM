@@ -25,6 +25,14 @@ bash scripts/stats.sh
 
 Sous Windows, exécutez cette commande depuis Git Bash si Bash n’est pas déjà disponible dans votre terminal.
 
+## Déploiement
+
+Le script `scripts/deploy.sh` met à jour le dépôt sur le serveur, puis copie le contenu de `site/` dans `/var/www/html/`. Il utilise `sudo` pour créer le répertoire de destination et copier les fichiers.
+
+```sh
+DEPLOY_DIR=/chemin/vers/Agence-BENDJICAM bash scripts/deploy.sh
+```
+
 ## Recherche et simulation de vols
 
 La recherche de [`site/index.html`](site/index.html) permet de choisir une ville de départ, une destination, un mois et le nombre de voyageurs. La page Destinations affiche trois variantes de prix fictives par pays (neuf scénarios si les trois destinations sont sélectionnées), avec un total calculé pour le groupe. Les variantes sont des exemples tarifaires, pas des horaires ou des vols identifiés.
@@ -48,6 +56,7 @@ La page de réassurance n’affiche pas de faux avis : les témoignages clients 
 - `Dockerfile` — image PHP avec Apache pour servir le site
 - `.github/workflows/docker.yml` — construction de l’image Docker lors des pull requests
 - `scripts/stats.sh` — statistiques des pages et ressources du site
+- `scripts/deploy.sh` — mise à jour et copie du site vers le serveur Apache
 - `site/index.html` — accueil et recherche de voyages
 - `site/Destination.html` — inspirations de destinations et exemples d’itinéraires non contractuels
 - `site/about.html` — présentation de l’esprit BENDJICAM
