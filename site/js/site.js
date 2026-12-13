@@ -326,16 +326,117 @@ if (boutonsFiltre.length) {
   });
 }
 
-// Validation Bootstrap du formulaire de contact.
-document.querySelectorAll("form.needs-validation").forEach((formulaire) => {
-  formulaire.addEventListener("submit", (event) => {
-    if (!formulaire.checkValidity()) {
-      event.preventDefault();
-      event.stopPropagation();
+// Formulaire de contact : validation Bootstrap puis envoi simulé.
+// Aucun e-mail réel n'est transmis : la demande est enregistrée en session
+// et la page merci.html génère l'attestation d'envoi.
+const formulaireContact = document.querySelector("#contact-form");
+if (formulaireContact) {
+  formulaireContact.addEventListener("submit", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    formulaireContact.classList.add("was-validated");
+    if (!formulaireContact.checkValidity()) {
+      const premierInvalide = formulaireContact.querySelector(":invalid");
+      if (premierInvalide) premierInvalide.focus();
+      return;
     }
-    formulaire.classList.add("was-validated");
+    const donnees = new FormData(formulaireContact);
+    const texteOption = (nom) => {
+      const champ = formulaireContact.elements[nom];
+      if (!champ) return "";
+      if (champ.tagName === "SELECT") {
+        const option = champ.options[champ.selectedIndex];
+        return option && option.value ? option.textContent.trim() : "";
+      }
+      return String(donnees.get(nom) || "").trim();
+    };
+    const maintenant = new Date();
+    const reference =
+      "BDC-" +
+      maintenant.toISOString().slice(0, 10).replaceAll("-", "") +
+      "-" +
+      Math.random().toString(36).slice(2, 8).toUpperCase();
+    const demande = {
+      reference,
+      dateEnvoi: maintenant.toISOString(),
+      nom: texteOption("nom"),
+      email: texteOption("email"),
+      destination: texteOption("destination"),
+      depart: texteOption("depart"),
+      dates: formatMonth(texteOption("dates")) || texteOption("dates"),
+      voyageurs: texteOption("voyageurs"),
+      budget: texteOption("budget"),
+      message: texteOption("message"),
+    };
+    try {
+      sessionStorage.setItem("bendjicam-demande", JSON.stringify(demande));
+    } catch (erreur) {
+      // Session indisponible : merci.html affichera son message sans données.
+    }
+    const bouton = formulaireContact.querySelector('[type="submit"]');
+    if (bouton) {
+      bouton.disabled = true;
+      bouton.innerHTML =
+        '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Envoi en cours…';
+    }
+    window.setTimeout(() => {
+      window.location.href = "merci.html";
+    }, 900);
   });
-});
+}
+
+// Page merci.html : attestation lue depuis la session.
+const blocAttestation = document.querySelector("#attestation-contenu");
+if (blocAttestation) {
+  let demande = null;
+  try {
+    demande = JSON.parse(sessionStorage.getItem("bendjicam-demande") || "null");
+  } catch (erreur) {
+    demande = null;
+  }
+  const blocVide = document.querySelector("#attestation-vide");
+  if (demande && demande.reference) {
+    document.querySelector("#attestation-reference").textContent = demande.reference;
+    const date = new Date(demande.dateEnvoi);
+    document.querySelector("#attestation-date").textContent =
+      Number.isNaN(date.getTime())
+        ? ""
+        : new Intl.DateTimeFormat("fr-FR", {
+            dateStyle: "long",
+            timeStyle: "medium",
+          }).format(date);
+    const champs = [
+      ["Nom", demande.nom],
+      ["Adresse e-mail", demande.email],
+      ["Destination", demande.destination],
+      ["Ville de départ", demande.depart],
+      ["Mois de départ souhaité", demande.dates],
+      ["Nombre de voyageurs", demande.voyageurs],
+      ["Budget indicatif", demande.budget],
+      ["Votre message", demande.message],
+    ];
+    const recap = document.querySelector("#attestation-recap");
+    champs.forEach(([libelle, valeur]) => {
+      if (!valeur) return;
+      const dt = document.createElement("dt");
+      dt.className = "col-sm-4";
+      dt.textContent = libelle;
+      const dd = document.createElement("dd");
+      dd.className = "col-sm-8";
+      dd.textContent = valeur;
+      recap.append(dt, dd);
+    });
+    blocAttestation.hidden = false;
+  } else if (blocVide) {
+    blocVide.hidden = false;
+    const boutonImprimer = document.querySelector("#attestation-imprimer");
+    if (boutonImprimer) boutonImprimer.hidden = true;
+  }
+  const boutonImprimer = document.querySelector("#attestation-imprimer");
+  if (boutonImprimer) {
+    boutonImprimer.addEventListener("click", () => window.print());
+  }
+}
 
 // Retour en haut de page.
 const retourHaut = document.querySelector("#retour-haut");
