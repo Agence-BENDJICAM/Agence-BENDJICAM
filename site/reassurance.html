@@ -8,28 +8,32 @@
       content="Préparez votre voyage avec BENDJICAM : retrouvez nos repères pour organiser votre séjour et les questions fréquentes."
     />
     <title>Préparer son voyage & FAQ — BENDJICAM</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="style/style.css" />
     <link rel="icon" href="img/BENDJICAM.jpeg" />
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/site.js" defer></script>
   </head>
   <body>
-    <header class="site-header">
-      <nav class="nav-wrap" aria-label="Navigation principale">
-        <a class="brand" href="index.html" aria-label="BENDJICAM, accueil"
-          ><span class="brand-mark" aria-hidden="true"
-            ><i></i><i></i><i></i></span
-          ><span>BENDJI<span class="brand-accent">CAM</span></span></a
-        >
-        <ul class="nav-links">
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="destination.html">Destinations</a></li>
-          <li><a href="destination.html#voyages">Nos voyages</a></li>
-          <li><a href="utility.html#contact-form">Sur mesure</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="utility.html#contact-form">Contact</a></li>
-        </ul>
-        <a class="nav-cta" href="utility.html#contact-form"
-          >Parlons voyage <span aria-hidden="true">↗</span></a
-        >
+    <header class="site-header sticky-top">
+      <nav class="navbar navbar-expand-lg" aria-label="Navigation principale">
+        <div class="container-xl px-3 px-lg-4">
+          <a class="navbar-brand brand" href="index.html" aria-label="BENDJICAM, accueil"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>BENDJI<span class="brand-accent">CAM</span></span></a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal" aria-controls="navPrincipal" aria-expanded="false" aria-label="Ouvrir le menu"><span class="navbar-toggler-icon"></span></button>
+          <div class="collapse navbar-collapse" id="navPrincipal">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="destination.html">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="destination.html#voyages">Nos voyages</a></li>
+          <li class="nav-item"><a class="nav-link" href="utility.html#contact-form">Sur mesure</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="reassurance.html">FAQ & engagements</a></li>
+          <li class="nav-item"><a class="nav-link" href="utility.html#contact-form">Contact</a></li>
+          </ul>
+            <a class="btn btn-outline-dark nav-cta" href="utility.html">Parlons voyage <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
       </nav>
     </header>
     <main>
@@ -116,52 +120,25 @@
               <span aria-hidden="true">→</span></a
             >
           </div>
-          <div class="faq-list">
-            <details>
-              <summary>Quels documents faut-il prévoir ?</summary>
-              <p>
-                Les exigences dépendent de votre nationalité, de votre
+          <div class="accordion faq-accordion" id="faqAccordion">
+<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq0" aria-expanded="true" aria-controls="faq0">Quels documents faut-il prévoir ?</button></h3><div id="faq0" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">Les exigences dépendent de votre nationalité, de votre
                 itinéraire et de la durée du séjour. Consultez les sources
                 officielles et les autorités consulaires des pays concernés
-                avant de réserver.
-              </p>
-            </details>
-            <details>
-              <summary>Dois-je prévoir des démarches de santé ?</summary>
-              <p>
-                Les conseils sanitaires dépendent de votre situation personnelle
+                avant de réserver.</div></div></div>
+<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">Dois-je prévoir des démarches de santé ?</button></h3><div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Les conseils sanitaires dépendent de votre situation personnelle
                 et des régions visitées. Prenez conseil auprès d'un
                 professionnel de santé ou d'un centre de vaccination bien avant
-                le départ.
-              </p>
-            </details>
-            <details>
-              <summary>Comment sont définis les dates et le budget ?</summary>
-              <p>
-                Les séjours BENDJICAM sont présentés comme des inspirations à
+                le départ.</div></div></div>
+<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Comment sont définis les dates et le budget ?</button></h3><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Les séjours BENDJICAM sont présentés comme des inspirations à
                 personnaliser. Les disponibilités, les dates et le tarif sont à
-                confirmer avec l'agence avant toute réservation.
-              </p>
-            </details>
-            <details>
-              <summary>Le transport et l'hébergement sont-ils inclus ?</summary>
-              <p>
-                Le contenu du voyage dépend du devis proposé. Les prestations
+                confirmer avec l'agence avant toute réservation.</div></div></div>
+<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Le transport et l'hébergement sont-ils inclus ?</button></h3><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Le contenu du voyage dépend du devis proposé. Les prestations
                 incluses et non incluses doivent être détaillées et confirmées
-                avant la réservation.
-              </p>
-            </details>
-            <details>
-              <summary>Quelle assurance voyage choisir ?</summary>
-              <p>
-                Comparez les garanties d'annulation, d'assistance et de frais
+                avant la réservation.</div></div></div>
+<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Quelle assurance voyage choisir ?</button></h3><div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Comparez les garanties d'annulation, d'assistance et de frais
                 médicaux, puis vérifiez qu'elles correspondent à votre voyage et
-                à vos besoins.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
+                à vos besoins.</div></div></div>
+</div></div></section>
       <section class="cta-banner">
         <div>
           <p class="eyebrow eyebrow-light">
@@ -191,5 +168,6 @@
       </div>
       <span class="copyright">© 2026 BENDJICAM</span>
     </footer>
+  <button type="button" id="retour-haut" class="btn btn-dark rounded-circle shadow retour-haut" aria-label="Retour en haut de page"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
   </body>
 </html>
