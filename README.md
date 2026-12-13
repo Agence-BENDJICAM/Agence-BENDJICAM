@@ -130,6 +130,8 @@ Les itinéraires, tarifs et disponibilités réels sont à confirmer auprès de 
 - [@OnellChristina](https://github.com/OnellChristina) (Onell Christina) : écriture de `scripts/deploy.sh`, installation sur le serveur, premier déploiement, captures deploy et curl.
 - Hassan : écriture de `scripts/stats.sh`, test des statistiques, captures stats.
 
+Travail d'équipe : Sainliou, Onell Christina, Kimi et Hassan.
+
 ## Captures
 
 ### Déploiement réussi (deploy.sh)
