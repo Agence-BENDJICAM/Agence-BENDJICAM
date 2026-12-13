@@ -129,3 +129,17 @@ Les itinéraires, tarifs et disponibilités réels sont à confirmer auprès de 
 - [@kemidagnon08-art](https://github.com/kemidagnon08-art) (Kimi) : génération du site dans `site/`, revue de la PR Dockerfile, mise à jour finale du README avec les captures.
 - [@OnellChristina](https://github.com/OnellChristina) (Onell Christina) : écriture de `scripts/deploy.sh`, installation sur le serveur, premier déploiement, captures deploy et curl.
 - Hassan : écriture de `scripts/stats.sh`, test des statistiques, captures stats.
+
+## Captures
+
+### Déploiement réussi (deploy.sh)
+
+![Déploiement réussi](docs/captures/deploy.png)
+
+### Statistiques (stats.sh)
+
+![Statistiques](docs/captures/stats.png)
+
+### Vérification du domaine local (curl)
+
+![Curl bendjicam.test:8081](docs/captures/curl.png)
