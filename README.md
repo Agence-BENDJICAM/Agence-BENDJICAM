@@ -58,9 +58,9 @@ La recherche de [`site/index.html`](site/index.html) permet de choisir une ville
 
 ## Formulaire de contact
 
-Le formulaire de [`site/utility.html`](site/utility.html) transmet ses champs à **sainliou4@gmail.com** avec [FormSubmit](https://formsubmit.co/). La confirmation de l’adresse de réception n’a pas encore été reçue ; le formulaire n’est donc pas confirmé comme opérationnel. Après activation par e-mail, effectuez un envoi d’essai et vérifiez sa réception avant de compter sur ce formulaire.
+Le formulaire de [`site/utility.html`](site/utility.html) fonctionne en **envoi simulé** : après validation, la demande est enregistrée dans la session du navigateur et la page [`site/merci.html`](site/merci.html) affiche une **attestation d’envoi** (numéro de référence, date et heure, récapitulatif des informations saisies, impression possible). Aucun e-mail réel n’est transmis et aucun prestataire externe n’est utilisé ; une mention en bas de l’attestation le précise.
 
-Les coordonnées publiques sont indiquées sur la page Contact. Le formulaire comprend une case de consentement et transmet les données à un prestataire externe ; consultez la politique de confidentialité de FormSubmit avant de l’utiliser. N’envoyez pas d’informations sensibles tant que la réception et les informations de confidentialité de l’agence ne sont pas confirmées.
+Les coordonnées publiques sont indiquées sur la page Contact pour un échange direct par téléphone ou e-mail. Le formulaire comprend une case de consentement ; n’y saisissez pas d’informations sensibles, l’envoi restant une démonstration.
 
 ## Informations à compléter avant toute vente
 
@@ -85,6 +85,7 @@ projet-final/
     ├── destination.html
     ├── reassurance.html
     ├── utility.html
+    ├── merci.html
     ├── style/
     │   └── style.css
     ├── js/
@@ -107,6 +108,7 @@ Les pages HTML vivent directement dans `site/` (pas de sous-dossier `html/`), le
 - `site/reassurance.html` — engagements et FAQ
 - `site/blog.html` — guides et inspirations
 - `site/utility.html` — contact, formulaire et informations légales
+- `site/merci.html` — attestation d’envoi du formulaire (envoi simulé)
 - `site/style/style.css` — variables de marque et ajustements (Bootstrap 5.3 en priorité via CDN)
 - `site/js/site.js` — filtrage des destinations, simulation fictive de vols, animations et validation du formulaire
 - `.github/workflows/pages.yml` — publication automatique sur GitHub Pages
