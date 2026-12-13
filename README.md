@@ -19,36 +19,43 @@ Le style repose en priorité sur **Bootstrap 5.3** (CDN) et Bootstrap Icons : ba
 - Bénin, Monument Amazone à Cotonou (`site/img/benin-amazone.jpg`) : Alfrednadjere, « Monument de l'Amazone au Bénin », [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Monument_de_l%27Amazone_au_Benin.jpg) (image redimensionnée pour le web).
 - Djibouti et Cameroun : voir les crédits détaillés sur la page Contact du site (`site/utility.html#credits`).
 
-## Prévisualisation locale avec Docker
+## Installation sur un serveur Linux neuf
 
-Depuis la racine du projet, construisez l’image puis démarrez le serveur Apache :
-
-```sh
-docker build -t bendjicam .
-docker run --rm -p 8080:80 bendjicam
-```
-
-Ouvrez [http://127.0.0.1:8080/](http://127.0.0.1:8080/) dans votre navigateur. Arrêtez le serveur avec `Ctrl+C`.
-
-Le site est également construit par GitHub Actions lors des pull requests.
-
-## Statistiques du site
-
-Le script `scripts/stats.sh` compte les fichiers du site et distingue les pages HTML, les feuilles CSS, les scripts JavaScript et les images. Il nécessite Bash, `find` et `awk`.
+Sur le serveur (Ubuntu, WSL ou Multipass, avec Docker installé), clonez le dépôt dans `~/serveur/projet-final` :
 
 ```sh
-bash scripts/stats.sh
+mkdir -p ~/serveur
+git clone https://github.com/Agence-BENDJICAM/Agence-BENDJICAM.git ~/serveur/projet-final
+cd ~/serveur/projet-final
+ls -l scripts/
 ```
 
-Sous Windows, exécutez cette commande depuis Git Bash si Bash n’est pas déjà disponible dans votre terminal.
-
-## Déploiement
-
-Le script `scripts/deploy.sh` met à jour le dépôt sur le serveur, puis copie le contenu de `site/` dans `/var/www/html/`. Il utilise `sudo` pour créer le répertoire de destination et copier les fichiers.
+Les scripts sont exécutables dès le clone (`-rwxr-xr-x`). Ajoutez ensuite un domaine local dans `/etc/hosts` :
 
 ```sh
-DEPLOY_DIR=/chemin/vers/Agence-BENDJICAM bash scripts/deploy.sh
+echo "127.0.0.1 bendjicam.test" | sudo tee -a /etc/hosts
 ```
+
+Premier déploiement, puis vérification :
+
+```sh
+./scripts/deploy.sh
+curl http://bendjicam.test:8081
+```
+
+## Déploiement : `scripts/deploy.sh`
+
+Mise à jour du site en une commande : le script se place dans le dépôt, récupère les dernières modifications (`git pull`), reconstruit l’image Docker (`docker build -t projet-final .`), remplace le conteneur `site` (`docker rm -f site` puis `docker run -d --name site -p 8081:80 projet-final`), vérifie avec `curl` que http://localhost:8081 répond, puis affiche « Déploiement réussi » ou un message d’échec avec `exit 1`.
+
+## Statistiques : `scripts/stats.sh`
+
+Fréquentation du site à partir du journal du conteneur (`docker logs site`) : nombre de requêtes, nombre d’erreurs 404, adresse IP la plus active et page la plus demandée, calculés avec des pipes `grep`/`cut`/`sort`/`uniq -c`/`sort -rn`/`head`. Le nom du conteneur peut être passé en argument (`./scripts/stats.sh autre-conteneur`, `site` par défaut). Si le conteneur n’existe pas ou n’a reçu aucune visite, le script affiche un message clair et s’arrête avec `exit 1`.
+
+```sh
+./scripts/stats.sh
+```
+
+Le site est également construit par GitHub Actions lors des pull requests (workflow `.github/workflows/docker.yml`).
 
 ## Recherche et simulation de vols
 
@@ -100,8 +107,8 @@ Les pages HTML vivent directement dans `site/` (pas de sous-dossier `html/`), le
 
 - `Dockerfile` — image PHP avec Apache pour servir le site
 - `.github/workflows/docker.yml` — construction de l’image Docker lors des pull requests
-- `scripts/stats.sh` — statistiques des pages et ressources du site
-- `scripts/deploy.sh` — mise à jour et copie du site vers le serveur Apache
+- `scripts/deploy.sh` — déploiement Docker en une commande (git pull, build, conteneur sur le port 8081, vérification curl)
+- `scripts/stats.sh` — fréquentation du site depuis `docker logs` (requêtes, 404, IP la plus active, page la plus demandée)
 - `site/index.html` — accueil et recherche de voyages
 - `site/destination.html` — inspirations de destinations et exemples d’itinéraires non contractuels
 - `site/about.html` — présentation de l’esprit BENDJICAM
@@ -116,10 +123,9 @@ Les pages HTML vivent directement dans `site/` (pas de sous-dossier `html/`), le
 
 Les itinéraires, tarifs et disponibilités réels sont à confirmer auprès de l’agence et des transporteurs. Complétez les mentions légales et les conditions de vente avant la mise en ligne.
 
-## Équipe
+## Équipe — qui a fait quoi
 
-Projet réalisé en équipe par :
-
-- [@SAINLIOU-dot](https://github.com/SAINLIOU-dot)
-- [@OnellChristina](https://github.com/OnellChristina)
-- [@kemidagnon08-art](https://github.com/kemidagnon08-art)
+- [@SAINLIOU-dot](https://github.com/SAINLIOU-dot) (Sainliou) : création du dépôt et de ses règles, structure du README, `Dockerfile` et `.dockerignore`, revues techniques, vérification finale, dépôt du lien sur Boostcamp.
+- [@kemidagnon08-art](https://github.com/kemidagnon08-art) (Kimi) : génération du site dans `site/`, revue de la PR Dockerfile, mise à jour finale du README avec les captures.
+- [@OnellChristina](https://github.com/OnellChristina) (Onell Christina) : écriture de `scripts/deploy.sh`, installation sur le serveur, premier déploiement, captures deploy et curl.
+- Hassan : écriture de `scripts/stats.sh`, test des statistiques, captures stats.
