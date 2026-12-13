@@ -2,6 +2,23 @@
 
 Site vitrine de l’agence BENDJICAM, consacré aux voyages au Bénin, à Djibouti et au Cameroun.
 
+## Site en ligne (GitHub Pages)
+
+Le site est publié automatiquement sur GitHub Pages à chaque modification du dossier `site/` sur la branche `main` (workflow `.github/workflows/pages.yml`) :
+
+**https://agence-bendjicam.github.io/Agence-BENDJICAM/**
+
+Activation unique si nécessaire : dans le dépôt GitHub, **Settings > Pages > Build and deployment > Source : GitHub Actions**. Tous les chemins du site sont relatifs, donc le même dossier `site/` fonctionne sur GitHub Pages (sous-chemin) et dans Docker (racine).
+
+## Interface
+
+Le style repose en priorité sur **Bootstrap 5.3** (CDN) et Bootstrap Icons : barre de navigation responsive, carrousel d'accueil, cartes, accordéon FAQ, boutons et validation du formulaire. `site/style/style.css` ne contient que les variables de marque BENDJICAM et les ajustements propres au site. Le JavaScript (`site/js/site.js`) ajoute les animations d'apparition au défilement, les compteurs animés, le filtre des destinations et le retour en haut de page, en respectant `prefers-reduced-motion`.
+
+## Crédits photos
+
+- Bénin, Monument Amazone à Cotonou (`site/img/benin-amazone.jpg`) : Alfrednadjere, « Monument de l'Amazone au Bénin », [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Monument_de_l%27Amazone_au_Benin.jpg) (image redimensionnée pour le web).
+- Djibouti et Cameroun : voir les crédits détaillés sur la page Contact du site (`site/utility.html#credits`).
+
 ## Prévisualisation locale avec Docker
 
 Depuis la racine du projet, construisez l’image puis démarrez le serveur Apache :
@@ -90,8 +107,9 @@ Les pages HTML vivent directement dans `site/` (pas de sous-dossier `html/`), le
 - `site/reassurance.html` — engagements et FAQ
 - `site/blog.html` — guides et inspirations
 - `site/utility.html` — contact, formulaire et informations légales
-- `site/style/style.css` — styles et mise en page responsive
-- `site/js/site.js` — filtrage des inspirations et simulation fictive de vols
+- `site/style/style.css` — variables de marque et ajustements (Bootstrap 5.3 en priorité via CDN)
+- `site/js/site.js` — filtrage des destinations, simulation fictive de vols, animations et validation du formulaire
+- `.github/workflows/pages.yml` — publication automatique sur GitHub Pages
 - `site/img/` — logo et photos des destinations
 
 Les itinéraires, tarifs et disponibilités réels sont à confirmer auprès de l’agence et des transporteurs. Complétez les mentions légales et les conditions de vente avant la mise en ligne.

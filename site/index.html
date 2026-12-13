@@ -23,33 +23,43 @@
         ]
       }
     </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="style/style.css" />
     <link rel="icon" href="img/BENDJICAM.jpeg" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
     <script src="js/site.js" defer></script>
   </head>
   <body>
-    <header class="site-header">
-      <nav class="nav-wrap" aria-label="Navigation principale">
-        <a class="brand" href="index.html" aria-label="BENDJICAM, accueil"
-          ><span class="brand-mark" aria-hidden="true"
-            ><i></i><i></i><i></i></span
-          ><span>BENDJI<span class="brand-accent">CAM</span></span></a
-        >
-        <ul class="nav-links">
-          <li><a class="active" href="index.html">Accueil</a></li>
-          <li><a href="destination.html">Destinations</a></li>
-          <li><a href="destination.html#voyages">Nos voyages</a></li>
-          <li><a href="utility.html#contact-form">Sur mesure</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="utility.html#contact-form">Contact</a></li>
-        </ul>
-        <a class="nav-cta" href="utility.html"
-          >Parlons voyage <span aria-hidden="true">↗</span></a
-        >
+    <header class="site-header sticky-top">
+      <nav class="navbar navbar-expand-lg" aria-label="Navigation principale">
+        <div class="container-xl px-3 px-lg-4">
+          <a class="navbar-brand brand" href="index.html" aria-label="BENDJICAM, accueil"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>BENDJI<span class="brand-accent">CAM</span></span></a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal" aria-controls="navPrincipal" aria-expanded="false" aria-label="Ouvrir le menu"><span class="navbar-toggler-icon"></span></button>
+          <div class="collapse navbar-collapse" id="navPrincipal">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="destination.html">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="destination.html#voyages">Nos voyages</a></li>
+          <li class="nav-item"><a class="nav-link" href="utility.html#contact-form">Sur mesure</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="reassurance.html">FAQ & engagements</a></li>
+          <li class="nav-item"><a class="nav-link" href="utility.html#contact-form">Contact</a></li>
+          </ul>
+            <a class="btn btn-outline-dark nav-cta" href="utility.html">Parlons voyage <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
       </nav>
     </header>
     <main>
       <section class="hero">
+        <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="6000">
+          <div class="carousel-inner">
+            <div class="carousel-item active"><img src="img/benin-amazone.jpg" class="d-block w-100" alt="Le Monument Amazone, statue monumentale en bronze sur l'esplanade des Amazones à Cotonou, au Bénin" /></div>
+            <div class="carousel-item"><img src="img/djibouti-inspiration.jpg" class="d-block w-100" alt="Paysage de Djibouti" /></div>
+            <div class="carousel-item"><img src="img/cameroun-inspiration.jpg" class="d-block w-100" alt="Paysage du Cameroun" /></div>
+          </div>
+        </div>
         <div class="hero-backdrop" aria-hidden="true"></div>
         <div class="hero-content">
           <p class="eyebrow eyebrow-light">
@@ -66,6 +76,11 @@
           <div class="hero-note">
             <span class="hero-note-dot"></span> Le voyage commence par une
             rencontre.
+          </div>
+          <div class="hero-carousel-controls btn-group" role="group" aria-label="Choisir la destination en fond">
+            <button type="button" class="btn btn-sm btn-outline-light active" data-bs-target="#heroCarousel" data-bs-slide-to="0">Bénin</button>
+            <button type="button" class="btn btn-sm btn-outline-light" data-bs-target="#heroCarousel" data-bs-slide-to="1">Djibouti</button>
+            <button type="button" class="btn btn-sm btn-outline-light" data-bs-target="#heroCarousel" data-bs-slide-to="2">Cameroun</button>
           </div>
         </div>
         <div class="hero-brand">
@@ -89,7 +104,7 @@
         >
           <label class="search-field"
             ><span>Départ</span
-            ><select name="depart">
+            ><select class="form-select border-0" name="depart">
               <option value="paris">Paris (CDG)</option>
               <option value="lyon">Lyon (LYS)</option>
               <option value="bruxelles">Bruxelles (BRU)</option>
@@ -97,7 +112,7 @@
           >
           <label class="search-field"
             ><span>Où souhaitez-vous aller ?</span
-            ><select name="destination">
+            ><select class="form-select border-0" name="destination">
               <option value="tous">Les trois destinations</option>
               <option value="benin">Bénin</option>
               <option value="djibouti">Djibouti</option>
@@ -113,7 +128,7 @@
           /></label>
           <label class="search-field"
             ><span>Voyageurs</span
-            ><select name="voyageurs">
+            ><select class="form-select border-0" name="voyageurs">
               <option value="1">1 voyageur</option>
               <option value="2" selected>2 voyageurs</option>
               <option value="3">3 voyageurs</option>
@@ -184,6 +199,14 @@
             ></a
           >
         </div>
+      </section>
+      <section class="stats-band" aria-label="BENDJICAM en chiffres">
+        <div class="container-xl"><div class="row text-center g-3 py-4">
+          <div class="col-6 col-md-3"><div class="stats-number"><span data-compteur="3">0</span></div><div class="stats-label">pays à découvrir</div></div>
+          <div class="col-6 col-md-3"><div class="stats-number"><span data-compteur="30">0</span> m</div><div class="stats-label">le Monument Amazone à Cotonou</div></div>
+          <div class="col-6 col-md-3"><div class="stats-number"><span data-compteur="150">0</span> t</div><div class="stats-label">de bronze pour l'Amazone</div></div>
+          <div class="col-6 col-md-3"><div class="stats-number"><span data-compteur="100">0</span> %</div><div class="stats-label">sur mesure, à votre rythme</div></div>
+        </div></div>
       </section>
       <section class="quote-band">
         <span class="quote-mark" aria-hidden="true">“</span>
@@ -318,5 +341,6 @@
       </div>
       <span class="copyright">© 2026 BENDJICAM</span>
     </footer>
+  <button type="button" id="retour-haut" class="btn btn-dark rounded-circle shadow retour-haut" aria-label="Retour en haut de page"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
   </body>
 </html>

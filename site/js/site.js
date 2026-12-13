@@ -233,3 +233,119 @@ if (
 ) {
   budgetInput.value = requestedBudget;
 }
+
+/* ---------- Dynamisme : animations, compteurs, filtres, validation ---------- */
+const mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Carrousel hero : pas d'autoplay si mouvement réduit, boutons synchronisés.
+const heroCarousel = document.querySelector("#heroCarousel");
+if (heroCarousel) {
+  if (mouvementReduit && window.bootstrap) {
+    window.bootstrap.Carousel.getOrCreateInstance(heroCarousel, { ride: false }).pause();
+  }
+  heroCarousel.addEventListener("slid.bs.carousel", (event) => {
+    document.querySelectorAll(".hero-carousel-controls .btn").forEach((btn, i) => {
+      btn.classList.toggle("active", i === event.to);
+    });
+  });
+}
+
+// Apparition au défilement.
+const elementsReveal = document.querySelectorAll(
+  ".destination-card, .experience-card, .journal-card, .trip-card, .sample-route, .values-grid article, .commitments-grid article, .article-copy, .stats-band",
+);
+if ("IntersectionObserver" in window && !mouvementReduit) {
+  const observateur = new IntersectionObserver(
+    (entrees) => {
+      entrees.forEach((entree) => {
+        if (entree.isIntersecting) {
+          entree.target.classList.add("reveal-visible");
+          observateur.unobserve(entree.target);
+        }
+      });
+    },
+    { threshold: 0.12 },
+  );
+  elementsReveal.forEach((el) => {
+    el.classList.add("reveal");
+    observateur.observe(el);
+  });
+}
+
+// Compteurs animés.
+document.querySelectorAll("[data-compteur]").forEach((el) => {
+  const cible = Number(el.dataset.compteur);
+  if (mouvementReduit || !("IntersectionObserver" in window)) {
+    el.textContent = cible;
+    return;
+  }
+  const observateur = new IntersectionObserver(
+    (entrees) => {
+      if (!entrees[0].isIntersecting) return;
+      observateur.disconnect();
+      const debut = performance.now();
+      const duree = 1200;
+      const pas = (maintenant) => {
+        const progression = Math.min((maintenant - debut) / duree, 1);
+        el.textContent = Math.round(cible * progression);
+        if (progression < 1) requestAnimationFrame(pas);
+      };
+      requestAnimationFrame(pas);
+    },
+    { threshold: 0.4 },
+  );
+  observateur.observe(el);
+});
+
+// Filtre des destinations (boutons Bootstrap).
+const boutonsFiltre = document.querySelectorAll(".filtre-destination");
+if (boutonsFiltre.length) {
+  boutonsFiltre.forEach((bouton) => {
+    bouton.addEventListener("click", () => {
+      const filtre = bouton.dataset.filtre;
+      boutonsFiltre.forEach((b) => {
+        const actif = b === bouton;
+        b.classList.toggle("active", actif);
+        b.classList.toggle("btn-dark", actif);
+        b.classList.toggle("btn-outline-dark", !actif);
+        b.setAttribute("aria-pressed", String(actif));
+      });
+      document
+        .querySelectorAll(".trip-card[data-destination], .sample-route[data-destination]")
+        .forEach((carte) => {
+          carte.hidden = filtre !== "tous" && carte.dataset.destination !== filtre;
+        });
+      const message = document.querySelector("#search-result");
+      if (message) {
+        message.textContent =
+          filtre === "tous"
+            ? "Toutes les destinations sont affichées."
+            : `Inspirations affichées : ${bouton.textContent.trim()}.`;
+      }
+    });
+  });
+}
+
+// Validation Bootstrap du formulaire de contact.
+document.querySelectorAll("form.needs-validation").forEach((formulaire) => {
+  formulaire.addEventListener("submit", (event) => {
+    if (!formulaire.checkValidity()) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    formulaire.classList.add("was-validated");
+  });
+});
+
+// Retour en haut de page.
+const retourHaut = document.querySelector("#retour-haut");
+if (retourHaut) {
+  window.addEventListener(
+    "scroll",
+    () => retourHaut.classList.toggle("visible", window.scrollY > 500),
+    { passive: true },
+  );
+  retourHaut.addEventListener("click", () =>
+    window.scrollTo({ top: 0, behavior: mouvementReduit ? "auto" : "smooth" }),
+  );
+}
