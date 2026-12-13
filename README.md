@@ -41,7 +41,7 @@ La recherche de [`site/index.html`](site/index.html) permet de choisir une ville
 
 ## Formulaire de contact
 
-Le formulaire de [`site/Utility.html`](site/Utility.html) transmet ses champs à **sainliou4@gmail.com** avec [FormSubmit](https://formsubmit.co/). La confirmation de l’adresse de réception n’a pas encore été reçue ; le formulaire n’est donc pas confirmé comme opérationnel. Après activation par e-mail, effectuez un envoi d’essai et vérifiez sa réception avant de compter sur ce formulaire.
+Le formulaire de [`site/utility.html`](site/utility.html) transmet ses champs à **sainliou4@gmail.com** avec [FormSubmit](https://formsubmit.co/). La confirmation de l’adresse de réception n’a pas encore été reçue ; le formulaire n’est donc pas confirmé comme opérationnel. Après activation par e-mail, effectuez un envoi d’essai et vérifiez sa réception avant de compter sur ce formulaire.
 
 Les coordonnées publiques sont indiquées sur la page Contact. Le formulaire comprend une case de consentement et transmet les données à un prestataire externe ; consultez la politique de confidentialité de FormSubmit avant de l’utiliser. N’envoyez pas d’informations sensibles tant que la réception et les informations de confidentialité de l’agence ne sont pas confirmées.
 
@@ -51,6 +51,33 @@ La page Contact contient une liste des mentions d’entreprise et de vente à re
 
 La page de réassurance n’affiche pas de faux avis : les témoignages clients ne pourront être ajoutés qu’après réception d’avis authentiques et de l’autorisation de leurs auteurs.
 
+## Structure du dépôt
+
+```text
+projet-final/
+├── Dockerfile
+├── .dockerignore
+├── README.md
+├── scripts/
+│   ├── deploy.sh
+│   └── stats.sh
+└── site/
+    ├── index.html
+    ├── about.html
+    ├── blog.html
+    ├── destination.html
+    ├── reassurance.html
+    ├── utility.html
+    ├── style/
+    │   └── style.css
+    ├── js/
+    │   └── site.js
+    └── img/
+        └── logo et photos des destinations
+```
+
+Les pages HTML vivent directement dans `site/` (pas de sous-dossier `html/`), les scripts Shell de déploiement et de statistiques dans `scripts/` à la racine, et le JavaScript du site dans `site/js/`.
+
 ## Pages et fichiers principaux
 
 - `Dockerfile` — image PHP avec Apache pour servir le site
@@ -58,13 +85,13 @@ La page de réassurance n’affiche pas de faux avis : les témoignages clients 
 - `scripts/stats.sh` — statistiques des pages et ressources du site
 - `scripts/deploy.sh` — mise à jour et copie du site vers le serveur Apache
 - `site/index.html` — accueil et recherche de voyages
-- `site/Destination.html` — inspirations de destinations et exemples d’itinéraires non contractuels
+- `site/destination.html` — inspirations de destinations et exemples d’itinéraires non contractuels
 - `site/about.html` — présentation de l’esprit BENDJICAM
-- `site/Reassurance.html` — engagements et FAQ
-- `site/Blog.html` — guides et inspirations
-- `site/Utility.html` — contact, formulaire et informations légales
+- `site/reassurance.html` — engagements et FAQ
+- `site/blog.html` — guides et inspirations
+- `site/utility.html` — contact, formulaire et informations légales
 - `site/style/style.css` — styles et mise en page responsive
-- `site/script/site.js` — filtrage des inspirations et simulation fictive de vols
+- `site/js/site.js` — filtrage des inspirations et simulation fictive de vols
 - `site/img/` — logo et photos des destinations
 
 Les itinéraires, tarifs et disponibilités réels sont à confirmer auprès de l’agence et des transporteurs. Complétez les mentions légales et les conditions de vente avant la mise en ligne.
