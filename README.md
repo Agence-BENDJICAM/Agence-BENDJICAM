@@ -113,3 +113,11 @@ Les pages HTML vivent directement dans `site/` (pas de sous-dossier `html/`), le
 - `site/img/` — logo et photos des destinations
 
 Les itinéraires, tarifs et disponibilités réels sont à confirmer auprès de l’agence et des transporteurs. Complétez les mentions légales et les conditions de vente avant la mise en ligne.
+
+## Équipe
+
+Projet réalisé en équipe par :
+
+- [@SAINLIOU-dot](https://github.com/SAINLIOU-dot)
+- [@OnellChristina](https://github.com/OnellChristina)
+- [@kemidagnon08-art](https://github.com/kemidagnon08-art)
