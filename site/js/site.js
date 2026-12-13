@@ -118,7 +118,7 @@ function createFlightOption(
   if (requestedDate) {
     contactParams.set("date", requestedDate);
   }
-  contactLink.href = `Utility.html?${contactParams.toString()}#contact-form`;
+  contactLink.href = `utility.html?${contactParams.toString()}#contact-form`;
 
   option.append(title, route, date, travelers, prices, contactLink);
   return option;
