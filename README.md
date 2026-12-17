@@ -5,7 +5,7 @@ Site vitrine de l’agence BENDJICAM, consacré aux voyages au Bénin, à Djibou
 ## Site en ligne (GitHub Pages)
 
 Le site est publié automatiquement sur GitHub Pages à chaque modification du dossier `site/` sur la branche `main` (workflow `.github/workflows/pages.yml`) :
-
+https://agence-bendjicam.vercel.app
 **https://agence-bendjicam.github.io/Agence-BENDJICAM/**
 
 Activation unique si nécessaire : dans le dépôt GitHub, **Settings > Pages > Build and deployment > Source : GitHub Actions**. Tous les chemins du site sont relatifs, donc le même dossier `site/` fonctionne sur GitHub Pages (sous-chemin) et dans Docker (racine).
@@ -56,7 +56,7 @@ Fréquentation du site à partir du journal du conteneur (`docker logs site`) : 
 ```
 
 Le site est également construit par GitHub Actions lors des pull requests (workflow `.github/workflows/docker.yml`).
-
+ 
 ## Recherche et simulation de vols
 
 La recherche de [`site/index.html`](site/index.html) permet de choisir une ville de départ, une destination, un mois et le nombre de voyageurs. La page Destinations affiche trois variantes de prix fictives par pays (neuf scénarios si les trois destinations sont sélectionnées), avec un total calculé pour le groupe. Les variantes sont des exemples tarifaires, pas des horaires ou des vols identifiés.
