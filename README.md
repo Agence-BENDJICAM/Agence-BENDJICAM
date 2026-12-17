@@ -30,7 +30,7 @@ cd ~/serveur/projet-final
 ls -l scripts/
 ```
 
-Les scripts sont exécutables dès le clone (`-rwxr-xr-x`). Ajoutez ensuite un domaine local dans `/etc/hosts` :
+Les scripts sont exécutables dès le clone (`-rwxr-xr-x`) : vérifiez avec `ls -l scripts/` que `deploy.sh` et `stats.sh` sont bien en mode Git `100755`. Ajoutez ensuite un domaine local dans `/etc/hosts` :
 
 ```sh
 echo "127.0.0.1 bendjicam.test" | sudo tee -a /etc/hosts
