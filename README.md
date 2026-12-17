@@ -55,7 +55,7 @@ Fréquentation du site à partir du journal du conteneur (`docker logs site`) : 
 ./scripts/stats.sh
 ```
 
-Le site est également construit par GitHub Actions lors des pull requests (workflow `.github/workflows/docker.yml`).
+Si `./scripts/stats.sh` renvoie « Permission denied », vérifiez son mode avec `ls -l scripts/stats.sh` : il doit être exécutable (`-rwxr-xr-x`, mode Git `100755`).  Le site est également construit par GitHub Actions lors des pull requests (workflow `.github/workflows/docker.yml`).
 
 ## Recherche et simulation de vols
 
