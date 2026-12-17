@@ -6,7 +6,7 @@ Site vitrine de l’agence BENDJICAM, consacré aux voyages au Bénin, à Djibou
 
 Le site est publié automatiquement sur GitHub Pages à chaque modification du dossier `site/` sur la branche `main` (workflow `.github/workflows/pages.yml`) :
 
-**https://agence-bendjicam.github.io/Agence-BENDJICAM/**
+**https://agence-bendjicam.github.io/projet-final/**
 
 Activation unique si nécessaire : dans le dépôt GitHub, **Settings > Pages > Build and deployment > Source : GitHub Actions**. Tous les chemins du site sont relatifs, donc le même dossier `site/` fonctionne sur GitHub Pages (sous-chemin) et dans Docker (racine).
 
@@ -25,7 +25,7 @@ Sur le serveur (Ubuntu, WSL ou Multipass, avec Docker installé), clonez le dép
 
 ```sh
 mkdir -p ~/serveur
-git clone https://github.com/Agence-BENDJICAM/Agence-BENDJICAM.git ~/serveur/projet-final
+git clone https://github.com/Agence-BENDJICAM/projet-final.git ~/serveur/projet-final
 cd ~/serveur/projet-final
 ls -l scripts/
 ```
