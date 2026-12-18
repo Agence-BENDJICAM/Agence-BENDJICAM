@@ -3,6 +3,7 @@
 # Il lit le journal du conteneur Docker et affiche 4 indicateurs :
 # requêtes, erreurs 404, IP la plus active, page la plus demandée.
 # Usage : ./scripts/stats.sh [nom-du-conteneur]  (défaut : site)
+# Mode Git attendu : 100755 (exécutable), comme scripts/deploy.sh.
 
 # Nom du conteneur à analyser : premier argument, ou « site » par défaut.
 conteneur="${1:-site}"

@@ -6,7 +6,7 @@ Site vitrine de l’agence BENDJICAM, consacré aux voyages au Bénin, à Djibou
 
 Le site est publié automatiquement sur GitHub Pages à chaque modification du dossier `site/` sur la branche `main` (workflow `.github/workflows/pages.yml`) :
 
-**https://agence-bendjicam.github.io/Agence-BENDJICAM/**
+**https://agence-bendjicam.github.io/projet-final/**
 
 Activation unique si nécessaire : dans le dépôt GitHub, **Settings > Pages > Build and deployment > Source : GitHub Actions**. Tous les chemins du site sont relatifs, donc le même dossier `site/` fonctionne sur GitHub Pages (sous-chemin) et dans Docker (racine).
 
@@ -25,12 +25,12 @@ Sur le serveur (Ubuntu, WSL ou Multipass, avec Docker installé), clonez le dép
 
 ```sh
 mkdir -p ~/serveur
-git clone https://github.com/Agence-BENDJICAM/Agence-BENDJICAM.git ~/serveur/projet-final
+git clone https://github.com/Agence-BENDJICAM/projet-final.git ~/serveur/projet-final
 cd ~/serveur/projet-final
 ls -l scripts/
 ```
 
-Les scripts sont exécutables dès le clone (`-rwxr-xr-x`). Ajoutez ensuite un domaine local dans `/etc/hosts` :
+Les scripts sont exécutables dès le clone (`-rwxr-xr-x`) : vérifiez avec `ls -l scripts/` que `deploy.sh` et `stats.sh` sont bien en mode Git `100755`. Ajoutez ensuite un domaine local dans `/etc/hosts` :
 
 ```sh
 echo "127.0.0.1 bendjicam.test" | sudo tee -a /etc/hosts
@@ -55,7 +55,7 @@ Fréquentation du site à partir du journal du conteneur (`docker logs site`) : 
 ./scripts/stats.sh
 ```
 
-Le site est également construit par GitHub Actions lors des pull requests (workflow `.github/workflows/docker.yml`).
+Si `./scripts/stats.sh` renvoie « Permission denied », vérifiez son mode avec `ls -l scripts/stats.sh` : il doit être exécutable (`-rwxr-xr-x`, mode Git `100755`).  Le site est également construit par GitHub Actions lors des pull requests (workflow `.github/workflows/docker.yml`).
 
 ## Recherche et simulation de vols
 
